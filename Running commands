@@ -3,3 +3,21 @@ python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 
 run in aquayield-project
 npx -y serve ./frontend -l 3000
+
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyA5Gmk-W69Dc5SQ5H4Aji7vkI6ng9Gk3z4",
+  authDomain: "aquayield.firebaseapp.com",
+  projectId: "aquayield",
+  storageBucket: "aquayield.firebasestorage.app",
+  messagingSenderId: "454549211762",
+  appId: "1:454549211762:web:03f6a778902c0c618450eb"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);

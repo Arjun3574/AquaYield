@@ -1,0 +1,37 @@
+# ═══════════════════════════════════════════
+#  AquaYield - .gitignore
+# ═══════════════════════════════════════════
+
+# ── Environment & Secrets ─────────────────
+.env
+*.env
+backend/.env
+
+# ── Python ────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual Environment ───────────────────
+venv/
+backend/venv/
+env/
+.venv/
+
+# ── Node / Frontend ───────────────────────
+node_modules/
+npm-debug.log*
+
+# ── IDE / OS ──────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

@@ -29,13 +29,22 @@
                     </svg>
                 </div>
                 <div>
-                    <h1>AquaYield <span class="badge">Prototype</span></h1>
+                    <h1>AquaYield</h1>
                     <p class="tagline">AI-Powered Irrigation Intelligence</p>
                 </div>
             </div>
             <div class="header-status">
-                <span class="status-dot"></span>
-                <span>System Online</span>
+                <select id="language_choice" name="language_choice" class="header-lang-select" required>
+                    <option value="en" selected>English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                </select>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-left: 1rem;">
+                    <span class="status-dot"></span>
+                    <span data-i18n="system_online">System Online</span>
+                </div>
             </div>
         </div>
     </header>
@@ -45,44 +54,64 @@
 
         <!-- Input Section -->
         <section class="card input-card" id="input-section">
-            <div class="card-header">
-                <h2>🌿 Environmental Parameters</h2>
-                <p class="card-subtitle">Enter current field conditions for AI analysis</p>
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2 data-i18n="env_parameters">🌿 Environmental Parameters</h2>
+                    <p class="card-subtitle" data-i18n="enter_conditions">Enter current field conditions for AI analysis</p>
+                </div>
+                <button type="button" id="location-btn" class="btn-location">
+                    <span class="btn-loc-icon">📍</span>
+                    <span id="loc-btn-text" data-i18n="use_my_location">Use My Location</span>
+                    <span id="loc-btn-loader" class="spinner" hidden></span>
+                </button>
             </div>
             <form id="prediction-form">
                 <div class="input-grid">
                     <div class="input-group">
+                        <label for="crop_type">
+                            <span class="input-icon">🌾</span>
+                            <span data-i18n="select_crop">Select Crop</span>
+                        </label>
+                        <select id="crop_type" name="crop_type" required>
+                            <option value="Sugarcane" data-i18n="crop_sugarcane">Sugarcane</option>
+                            <option value="Cotton" data-i18n="crop_cotton">Cotton</option>
+                            <option value="Soybean" data-i18n="crop_soybean" selected>Soybean (Baseline)</option>
+                            <option value="Jowar" data-i18n="crop_jowar">Jowar</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
                         <label for="temperature">
                             <span class="input-icon">🌡️</span>
-                            Temperature (°C)
+                            <span data-i18n="temp_label">Temperature (°C)</span>
                         </label>
                         <input type="number" id="temperature" name="temperature" 
                                min="0" max="60" step="0.1" placeholder="e.g. 32" required>
-                        <div class="input-range-label">Range: 0 – 60°C</div>
+                        <div class="input-range-label" data-i18n="range_temp">Range: 0 – 60°C</div>
                     </div>
                     <div class="input-group">
                         <label for="humidity">
                             <span class="input-icon">💧</span>
-                            Humidity (%)
+                            <span data-i18n="humidity_label">Humidity (%)</span>
                         </label>
                         <input type="number" id="humidity" name="humidity" 
                                min="0" max="100" step="0.1" placeholder="e.g. 55" required>
-                        <div class="input-range-label">Range: 0 – 100%</div>
+                        <div class="input-range-label" data-i18n="range_humidity">Range: 0 – 100%</div>
                     </div>
                     <div class="input-group">
                         <label for="soil_moisture">
                             <span class="input-icon">🌱</span>
-                            Soil Moisture (%)
+                            <span data-i18n="soil_moisture_label">Soil Moisture (%)</span>
                         </label>
                         <input type="number" id="soil_moisture" name="soil_moisture" 
                                min="0" max="100" step="0.1" placeholder="e.g. 30" required>
-                        <div class="input-range-label">Range: 0 – 100%</div>
+                        <div class="input-range-label" data-i18n="range_moi">Range: 0 – 100%</div>
                     </div>
                 </div>
                 <button type="submit" id="predict-btn" class="btn-primary">
-                    <span class="btn-text">Run AI Prediction</span>
+                    <span class="btn-text" data-i18n="run_prediction">Run AI Prediction</span>
                     <span class="btn-loader" hidden>
-                        <span class="spinner"></span> Analyzing...
+                        <span class="spinner"></span> <span data-i18n="analyzing">Analyzing...</span>
                     </span>
                 </button>
             </form>
@@ -91,13 +120,13 @@
         <!-- Results Section (hidden by default) -->
         <section class="card result-card" id="result-section" hidden>
             <div class="card-header">
-                <h2>📊 AI Prediction Result</h2>
-                <p class="card-subtitle">Recommended irrigation based on your inputs</p>
+                <h2 data-i18n="ai_result">📊 AI Prediction Result</h2>
+                <p class="card-subtitle" data-i18n="ai_recommendation">Irrigation recommendation based on your inputs</p>
             </div>
             <div class="result-body">
                 <div class="result-big-number">
                     <span id="result-liters">—</span>
-                    <span class="result-unit">Liters / Hectare</span>
+                    <span class="result-unit" data-i18n="liters_recommended">Liters Recommended (per Acre)</span>
                 </div>
                 <div class="result-details" id="result-details">
                     <!-- Dynamically populated -->
@@ -116,11 +145,11 @@
         <!-- Prediction History Section -->
         <section class="card history-card" id="history-section">
             <div class="card-header">
-                <h2>📜 Recent Predictions</h2>
-                <p class="card-subtitle">Latest 3 predictions from Firestore</p>
+                <h2 data-i18n="recent_predictions">📜 Recent Predictions</h2>
+                <p class="card-subtitle" data-i18n="latest_predictions">Latest 3 predictions from Firestore</p>
             </div>
             <ul id="history-list" class="history-list">
-                <li class="history-empty">No predictions recorded yet.</li>
+                <li class="history-empty" data-i18n="no_predictions_yet">No predictions recorded yet.</li>
             </ul>
         </section>
 

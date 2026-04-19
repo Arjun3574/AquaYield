@@ -5,3 +5,6 @@ pandas
 joblib
 pydantic
 numpy
+twilio
+deep-translator
+python-dotenv

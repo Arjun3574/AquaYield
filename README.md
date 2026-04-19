@@ -195,7 +195,7 @@ GET /
 **Response:**
 ```json
 {
-  "message": "AquaYield API is running."
+  "message": "AquaYield API is now running."
 }
 ```
 
@@ -208,30 +208,38 @@ POST /api/predict
 **Request Body:**
 ```json
 {
-  "temperature": 32.0,
+  "temp": 32.0,
   "humidity": 55.0,
-  "soil_moisture": 30.0
+  "MOI": 30.0,
+  "crop": "Sugarcane"
 }
 ```
 
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| `temperature` | `float` | 0 – 60 | Current temperature in °C |
+| `temp` | `float` | 0 – 60 | Current temperature in °C |
 | `humidity` | `float` | 0 – 100 | Current relative humidity in % |
-| `soil_moisture` | `float` | 0 – 100 | Current soil moisture level in % |
+| `MOI` | `float` | 0 – 100 | Current soil moisture level in % |
+| `crop` | `string` | N/A | Target crop (Sugarcane, Soybean, Cotton, Jowar) |
 
 **Response:**
 ```json
 {
   "status": "success",
-  "recommended_liters": 3850.25
+  "result": 5390,
+  "label": "Sugarcane",
+  "recommendation": "Detailed analysis indicates 5390 Liters are required to optimally irrigate your Sugarcane.",
+  "sms_status": "WhatsApp Alert Sent!"
 }
 ```
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `status` | `string` | `"success"` on successful prediction |
-| `recommended_liters` | `float` | Recommended water in liters per hectare |
+| `result` | `integer` | Recommended water in Liters (per Acre) |
+| `label` | `string` | The crop type selected |
+| `recommendation` | `string` | A formatted recommendation string for the UI |
+| `sms_status` | `string` | delivery status of the emergency Twilio WhatsApp alert |
 
 ---
 
@@ -258,6 +266,23 @@ POST /api/predict
 | 40 | 25 | 10 | 6,000 |
 
 **Key Insight:** The model learns that higher temperatures and lower soil moisture correlate with higher irrigation needs, while higher humidity reduces the water requirement.
+
+### Dynamic Crop-Specific Irrigation Engine
+
+To account for the vastly different evapotranspiration rates of various crops, AquaYield utilizes a dynamic **Crop Coefficient Multiplier** architecture. 
+
+The Random Forest Regressor calculates the "Baseline Water Requirement" representing a standard reference crop (Soybean). This baseline is then computationally scaled using agronomic crop coefficients ($K_c$) before returning the final prediction.
+
+**The Formula:**
+`Final Recommended Liters = Base AI Prediction × Crop Coefficient ($K_c$)`
+
+**Coefficient Mappings ($K_c$):**
+- **Sugarcane:** `1.4` (Water-intensive, requires 40% more water)
+- **Soybean:** `1.0` (Standard baseline reference crop)
+- **Cotton:** `0.8` (Requires 20% less water)
+- **Jowar:** `0.6` (Highly drought-resistant, requires 40% less water)
+
+*Note: The generated volume output is calibrated to Liters per Acre based on the synthetic training dataset scale.*
 
 ### Retraining the Model
 
